@@ -30,10 +30,22 @@ return array(
 		'version' => '0.1.0',
 		'title' => 'Tasks Block',
 		'category' => 'widgets',
-		'icon' => 'smiley',
+		'icon' => 'list-view',
 		'description' => 'Block to track current to-do items for projects.',
 		'example' => array(
 			
+		),
+		'attributes' => array(
+			'previewTasks' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				)
+			),
+			'isEditorPreview' => array(
+				'type' => 'boolean',
+				'default' => false
+			)
 		),
 		'supports' => array(
 			'html' => false
@@ -42,6 +54,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
-		'viewScript' => 'file:./view.js'
+		'viewScript' => 'file:./view.js',
+		'render' => 'file:./render.php'
 	)
 );

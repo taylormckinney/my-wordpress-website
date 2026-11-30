@@ -1,1 +1,1 @@
-console.log("Hello World! (from project-tracker-tasks-block block)");
+(()=>{if(document.getElementsByClassName("wp-block-project-tracker-tasks-block").length>0){const e=document.getElementsByClassName("task-item");for(const t of e)t.addEventListener("click",()=>{const e=t.querySelector(".task-details");e&&("none"===e.style.display?e.style.display="block":e.style.display="none")})}})();

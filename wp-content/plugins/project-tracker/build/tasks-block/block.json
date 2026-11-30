@@ -5,9 +5,19 @@
   "version": "0.1.0",
   "title": "Tasks Block",
   "category": "widgets",
-  "icon": "smiley",
+  "icon": "list-view",
   "description": "Block to track current to-do items for projects.",
   "example": {},
+  "attributes": {
+    "previewTasks": {
+      "type": "array",
+      "default": []
+    },
+    "isEditorPreview": {
+      "type": "boolean",
+      "default": false
+    }
+  },
   "supports": {
     "html": false
   },
@@ -15,5 +25,6 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "viewScript": "file:./view.js"
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php"
 }

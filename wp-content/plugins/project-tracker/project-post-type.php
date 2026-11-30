@@ -160,6 +160,30 @@ function register_projects_meta()
 
 	register_meta(
 		'post',
+		'tasks',
+		array(
+        'type' => 'array',
+        'single' => true,
+        'show_in_rest' => array(
+            'schema' => array(
+                'type' => 'array',
+                'items' => array(
+                    'type' => 'object',
+                    'properties' => array(
+                        'title' => array( 'type' => 'string' ),
+                        'details' => array( 'type' => 'string' ),
+                        'completed' => array( 'type' => 'boolean' ),
+                        'priority' => array( 'type' => 'string' ),
+                        'category' => array( 'type' => 'string' ),
+                    ),
+                ),
+            ),
+        ),
+        'object_subtype' => 'project',
+    ));
+
+	register_meta(
+		'post',
 		'completed_date',
 		array(
 			'type' => 'string',
@@ -169,4 +193,6 @@ function register_projects_meta()
 			'object_subtype' => 'project'
 		)
 	);
+
+
 }
