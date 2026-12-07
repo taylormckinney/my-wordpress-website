@@ -173,8 +173,10 @@ function register_projects_meta()
                         'title' => array( 'type' => 'string' ),
                         'details' => array( 'type' => 'string' ),
                         'completed' => array( 'type' => 'boolean' ),
-                        'priority' => array( 'type' => 'string' ),
-                        'category' => array( 'type' => 'string' ),
+                        'priority' => array( 
+							'type' => 'string',
+							'enum' => array( 'low', 'medium', 'high') 
+						),
                     ),
                 ),
             ),

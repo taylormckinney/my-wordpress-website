@@ -3,6 +3,7 @@
  * @property {string} title
  * @property {string} details
  * @property {boolean} completed
+ * @property {string} priority
  */
 
 const taskLists = document.querySelectorAll(
@@ -125,6 +126,17 @@ taskLists.forEach((taskList) => {
 				title.setAttribute('aria-label', `Task ${originalIndex + 1} title`);
 				title.disabled = isSaving;
 
+				const priority = document.createElement('select');
+				priority.className = 'task-priority-select';
+				priority.disabled = isSaving;
+				priority.setAttribute('aria-label', `Task ${originalIndex + 1} priority`);
+				priority.options.add(new Option('Select Priority', ''));
+				priority.options.add(new Option('Low Priority', 'low'));
+				priority.options.add(new Option('Medium Priority', 'medium'));
+				priority.options.add(new Option('High Priority', 'high'));
+				
+				priority.value = task.priority || '';
+
 				const details = document.createElement('textarea');
 				details.className = 'task-details-input';
 				details.value = task.details || '';
@@ -144,7 +156,7 @@ taskLists.forEach((taskList) => {
 				removeButton.dataset.action = 'remove';
 				removeButton.disabled = isSaving;
 
-				heading.append(checkbox, title);
+				heading.append(checkbox, title, priority);
 				item.append(heading, details, removeButton);
 			} else {
 				//if not editing, render task title as a button that toggles visibility of task details.
@@ -165,6 +177,13 @@ taskLists.forEach((taskList) => {
 				);
 				title.append(titleText);
 
+				const priority = createElement(
+					'p', 
+					'task-priority', 
+					task.priority || '');
+				if(!task.completed) { //only color code priority if task is not completed
+					priority.classList.add(`task-priority__${task.priority || 'none'}`);
+				}
 				const details = createElement(
 					'p',
 					'task-details',
@@ -173,7 +192,7 @@ taskLists.forEach((taskList) => {
 				details.id = `${taskId}-details`;
 				details.hidden = true;
 
-				heading.append(checkbox, title);
+				heading.append(checkbox, title, priority);
 				item.append(heading, details);
 			}
 
@@ -257,6 +276,7 @@ taskLists.forEach((taskList) => {
 					title: '',
 					details: '',
 					completed: false,
+					priority: 'low',
 				});
 				renderTasks(draftTasks);
 			} else if (action === 'cancel') {
@@ -320,6 +340,8 @@ taskLists.forEach((taskList) => {
 			draftTasks[index].title = event.target.value;
 		} else if (event.target.matches('.task-details-input')) {
 			draftTasks[index].details = event.target.value;
+		} else if (event.target.matches('.task-priority-select')) {
+			draftTasks[index].priority = event.target.value;
 		}
 	});
 

@@ -49,12 +49,13 @@ if ( $can_edit_tasks ) {
 			</button>
 		</div>
 	<?php endif; ?>
-	<p class="task-status" role="status" aria-live="polite" hidden></p>
+	<p class="task-status" role="status" aria-live="polite" hidden><</p>
 	<div class="task-items">
 		<?php foreach ( $tasks as $index => $task ) :
 			$task_id = wp_unique_id( 'project-task-' ); //used to connect checkbox and details for a task; only unique to this render
 			$title   = isset( $task['title'] ) && is_string( $task['title'] ) ? $task['title'] : '';
 			$details = isset( $task['details'] ) && is_string( $task['details'] ) ? $task['details'] : '';
+			$priority = isset( $task['priority'] ) && is_string( $task['priority'] ) && in_array( $task['priority'], array( 'low', 'medium', 'high' ) ) ? $task['priority'] : '';
 			?>
 			<div class="task-item" data-task-index="<?php echo esc_attr( $index ); ?>">
 				<div class="task-heading">
@@ -75,6 +76,9 @@ if ( $can_edit_tasks ) {
 							<?php echo esc_html( $title ); ?>
 						</span>
 					</button>
+					<p class="task-priority<?php echo empty( $task['completed'] ) && $priority ? ' task-priority__' . esc_attr( $priority ) : ''; ?>">
+						<?php echo esc_html( $priority ); ?>
+					</p>
 				</div>
 				<p class="task-details" id="<?php echo esc_attr( $task_id ); ?>-details" hidden><?php echo esc_html( $details ); ?></p>
 			</div>

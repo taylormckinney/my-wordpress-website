@@ -1,7 +1,15 @@
 {
 	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
     "version": 3,
-    "settings": {},
+    "settings": {
+        "color": {
+            "palette": [
+                {"slug": "priority-low", "color": "#00FF00", "name": "Low Priority"},
+                {"slug": "priority-medium", "color": "#FFFF00", "name": "Medium Priority"},
+                {"slug": "priority-high", "color": "#FF0000", "name": "High Priority"}
+            ]
+        }
+    },
     "styles": {},
     "templateParts": [],
     "customTemplates": [
