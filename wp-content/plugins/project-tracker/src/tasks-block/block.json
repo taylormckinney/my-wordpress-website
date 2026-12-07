@@ -8,22 +8,12 @@
 	"icon": "list-view",
 	"description": "Block to track current to-do items for projects.",
 	"example": {},
-	"attributes": {
-		"previewTasks": {
-			"type": "array",
-			"default": []
-		},
-		"isEditorPreview": {
-			"type": "boolean",
-			"default": false
-		}
-	},
+	"usesContext": [ "postId" ],
 	"supports": {
 		"html": false
 	},
 	"textdomain": "project-tracker",
 	"editorScript": "file:./index.js",
-	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
 	"viewScript": "file:./view.js",
 	"render": "file:./render.php"

@@ -35,24 +35,14 @@ return array(
 		'example' => array(
 			
 		),
-		'attributes' => array(
-			'previewTasks' => array(
-				'type' => 'array',
-				'default' => array(
-					
-				)
-			),
-			'isEditorPreview' => array(
-				'type' => 'boolean',
-				'default' => false
-			)
+		'usesContext' => array(
+			'postId'
 		),
 		'supports' => array(
 			'html' => false
 		),
 		'textdomain' => 'project-tracker',
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
 		'viewScript' => 'file:./view.js',
 		'render' => 'file:./render.php'
