@@ -133,6 +133,7 @@ function register_projects_taxonomies()
 		'hierarchical' => false,
 		'show_in_rest' => true,
 		'show_ui' => true,
+		'meta_box_cb' => false,
 	);
 	register_taxonomy('project_status', 'project', $statusArgs);
 }
@@ -196,5 +197,122 @@ function register_projects_meta()
 		)
 	);
 
+}
 
+add_action('add_meta_boxes_project', 'add_project_status_meta_box');
+function add_project_status_meta_box()
+{
+	add_meta_box(
+		'project_statusdiv',
+		__('Project Status', 'project-tracker'),
+		'project_status_meta_box',
+		'project',
+		'side',
+		'default'
+	);
+}
+
+function project_tracker_get_project_status_options()
+{
+	return array(
+		'Not Started',
+		'In Progress',
+		'Completed',
+		'On Hold',
+		'Cancelled',
+	);
+}
+/**
+ * 
+ * Renders custom dropdown selector for project status w/pre-set values in Site Editor. 
+ * @param mixed $post
+ * @return void
+ */
+function project_status_meta_box($post)
+{
+	wp_nonce_field('save_project_status', 'project_status_nonce');
+
+	$assigned_terms = wp_get_object_terms(
+		$post->ID,
+		'project_status',
+		array('fields' => 'names')
+	);
+	$current_status = !is_wp_error($assigned_terms) && !empty($assigned_terms)
+		? $assigned_terms[0]
+		: 0;
+	?>
+	<label for="project_status_term">
+		<?php esc_html_e('Status', 'project-tracker'); ?>
+	</label>
+	<select name="project_status_term" id="project_status_term" class="widefat">
+		<option value=""><?php esc_html_e('Select a status', 'project-tracker'); ?></option>
+		<?php foreach (project_tracker_get_project_status_options() as $status) : ?>
+			<option
+				value="<?php echo esc_attr($status); ?>"
+				<?php selected($current_status, $status); ?>
+			>
+				<?php echo esc_html($status); ?>
+			</option>
+		<?php endforeach; ?>
+	</select>
+	<?php
+}
+
+add_action('save_post_project', 'save_project_status_meta_box');
+/**
+ * Checks nonce, user permissions, status validity, then saves the selected term to project_status taxonomy for post.
+ * @param mixed $post_id
+ * @return void
+ */
+function save_project_status_meta_box($post_id)
+{
+	if (
+		!isset($_POST['project_status_nonce'])
+		|| !wp_verify_nonce(
+			sanitize_text_field(wp_unslash($_POST['project_status_nonce'])),
+			'save_project_status'
+		)
+	) {
+		return;
+	}
+
+	if (
+		defined('DOING_AUTOSAVE') && DOING_AUTOSAVE
+		|| wp_is_post_revision($post_id)
+		|| !current_user_can('edit_post', $post_id)
+		|| !isset($_POST['project_status_term'])
+	) {
+		return;
+	}
+
+	$status = sanitize_text_field(wp_unslash($_POST['project_status_term']));
+	if ($status && !in_array($status, project_tracker_get_project_status_options(), true)) {
+		return;
+	}
+
+
+	$result = wp_set_object_terms($post_id, $status ? $status : array(), 'project_status', false);
+	if (is_wp_error($result)) {
+		error_log('Could not save project status: ' . $result->get_error_message());
+	}
+}
+
+add_action('enqueue_block_editor_assets', 'hide_project_status_editor_panel');
+/**
+ * Hides the default Project Status editor panel in the block editor for the 'project' post type.
+ * @return void
+ */
+function hide_project_status_editor_panel()
+{
+	$screen = get_current_screen();
+	if (!$screen || 'project' !== $screen->post_type) {
+		return;
+	}
+
+	wp_add_inline_script(
+		'wp-edit-post',
+		"wp.domReady( function() {
+			wp.data.dispatch( 'core/edit-post' ).removeEditorPanel( 'taxonomy-panel-project_status' );
+		} );"
+	);
 }

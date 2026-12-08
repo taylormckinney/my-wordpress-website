@@ -19,6 +19,8 @@
 		"@wordpress/blocks": "latest",
 		"@wordpress/components": "latest",
 		"@wordpress/data": "latest",
+		"@wordpress/element": "^10.3.0",
+		"@wordpress/html-entities": "^5.3.0",
 		"@wordpress/i18n": "latest",
 		"@wordpress/server-side-render": "^6.33.0"
 	},

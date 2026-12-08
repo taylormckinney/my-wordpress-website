@@ -8,8 +8,33 @@
 	"icon": "hammer",
 	"description": "Projects Block for tracking and displaying projects.",
 	"example": {},
+	"attributes": {
+		"displayMode": {
+			"type": "string",
+			"default": "list"
+		},
+		"projectId": {
+			"type": "string",
+			"default": ""
+		},
+		"filterTaxonomy": {
+			"type": "string",
+			"default": ""
+		},
+		"filterTermId": {
+			"type": "string",
+			"default": ""
+		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "#DECDF5"
+		}
+
+	},
+	"usesContext": ["postId", "postType"],
 	"supports": {
-		"html": false
+		"html": false,
+		"align": true
 	},
 	"textdomain": "project-tracker",
 	"editorScript": "file:./index.js",

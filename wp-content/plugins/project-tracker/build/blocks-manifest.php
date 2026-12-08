@@ -13,8 +13,35 @@ return array(
 		'example' => array(
 			
 		),
+		'attributes' => array(
+			'displayMode' => array(
+				'type' => 'string',
+				'default' => 'list'
+			),
+			'projectId' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'filterTaxonomy' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'filterTermId' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'backgroundColor' => array(
+				'type' => 'string',
+				'default' => '#DECDF5'
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType'
+		),
 		'supports' => array(
-			'html' => false
+			'html' => false,
+			'align' => true
 		),
 		'textdomain' => 'project-tracker',
 		'editorScript' => 'file:./index.js',
