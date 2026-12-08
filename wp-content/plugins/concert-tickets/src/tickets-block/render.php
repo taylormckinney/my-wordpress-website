@@ -7,19 +7,19 @@
  *     $content (string): The block default content.
  *     $block (WP_Block): The block instance.
  *
- * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
+ *
  */
 
 $display_mode = $attributes['displayMode'] ?? 'list';
-$queryParams = $attributes['queryOptions'] ?? array();
-$queryParams['post_type'] = 'ticket';
+$queryParams = array(
+	'post_type' => 'ticket',
+);
 
 $filter_taxonomy = sanitize_key($attributes['filterTaxonomy'] ?? '');
 $filter_term_id = absint($attributes['filterTermId'] ?? 0);
 
-
-
 ?>
+
 <div <?php echo get_block_wrapper_attributes(); ?>
 	style="background-color: <?php echo $attributes['backgroundColor'] ?>">
 

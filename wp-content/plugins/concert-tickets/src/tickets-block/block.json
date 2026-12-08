@@ -21,12 +21,6 @@
 			"type": "string",
 			"default": "#DECDF5"
 		},
-		"queryOptions": {
-			"type": "object",
-			"default": {
-				"post_type": "ticket"
-			}
-		},
 		"filterTaxonomy": {
 			"type": "string",
 			"default": ""
