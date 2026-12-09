@@ -19,16 +19,24 @@
 
 .project-title {
 	font-weight: bold;
+	text-decoration: none;
+	text-align: center;
 }
 
 .project-status {
-	color: #555;
+	background-color: #eee;
+	border-radius: 3px;
+	padding: 2px 5px;
 }
 
 .project-category {
-	color: #888;
+	background-color: #eee;
+	border-radius: 3px;
+	padding: 2px 5px;
 }
 
 .project-tasks {
-	color: #333;
+	background-color: #eee;
+	border-radius: 3px;
+	padding: 2px 5px;
 }

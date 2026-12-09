@@ -16,10 +16,10 @@ $queryParams = array(
 
 $filter_taxonomy = sanitize_key($attributes['filterTaxonomy'] ?? '');
 $filter_term_id = absint($attributes['filterTermId'] ?? 0);
+$card_background_color = sanitize_hex_color($attributes['cardBackgroundColor'] ?? '');
 
 ?>
-<div <?php echo get_block_wrapper_attributes(); ?>
-	style="background-color: <?php echo $attributes['backgroundColor'] ?>">
+<div <?php echo get_block_wrapper_attributes(); ?>>
 
 	<?php
 	//conditionally add query params, otherwise defaults to listing all 'projects'
@@ -72,16 +72,32 @@ $filter_term_id = absint($attributes['filterTermId'] ?? 0);
 			$status_terms = wp_get_post_terms(get_the_ID(), 'project_status');
 			$category_terms = wp_get_post_terms(get_the_ID(), 'project_category');
 
+			$completedCount = count(
+				array_filter(
+					$tasks_list,
+					static function ($task) {
+						return isset($task['completed']) && $task['completed'] === true;
+					}
+				)
+			)
+
 	?>
-			<div class="project-card">
-				<h2 class="project-title"><?php echo the_title(); ?></h2>
-				<p class="project-status"><?php echo !empty($status_terms) ? $status_terms[0]->name : 'Unknown status'; ?></p>
-				<p class="project-category"><?php echo !empty($category_terms) ? $category_terms[0]->name : 'Not categorized' ?></p>
-				<p class="project-tasks"><?php echo !empty($tasks_list) ? count($tasks_list) . ' tasks' : 'No tasks'; ?></p>
+			<div class="project-card"
+				<?php if ($card_background_color) : ?>
+					style="background-color: <?php echo esc_attr($card_background_color); ?>"
+				<?php endif; ?>
+			>
+				<h2 class="project-title"><a href="<?php the_permalink(); ?>"><?php echo the_title(); ?></a></h2>
+				<span class="project-status"><?php echo !empty($status_terms) ? $status_terms[0]->name : 'Unknown status'; ?></span>
+				<?php foreach ($category_terms as $cat_term) : ?>
+					<span class="project-category"><?php echo esc_html($cat_term->name); ?></span>
+				<?php endforeach; ?>
+				<span class="project-tasks"><?php echo !empty($tasks_list) ? $completedCount . ' of ' . count($tasks_list) . ' tasks completed' : 'No tasks'; ?></span>
 			</div>
 	<?php
+	}
 		}
-	} else {
+	 else {
 		echo '<p>' . esc_html__('No projects found.', 'project-tracker') . '</p>';
 	}
 	wp_reset_postdata();

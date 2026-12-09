@@ -30,7 +30,7 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
-			'backgroundColor' => array(
+			'cardBackgroundColor' => array(
 				'type' => 'string',
 				'default' => '#DECDF5'
 			)
@@ -41,7 +41,26 @@ return array(
 		),
 		'supports' => array(
 			'html' => false,
-			'align' => true
+			'align' => true,
+			'shadow' => true,
+			'color' => array(
+				'backgroundColor' => true,
+				'gradients' => true,
+				'heading' => true
+			),
+			'dimensions' => array(
+				'aspectRatio' => true,
+				'height' => true,
+				'minHeight' => true,
+				'minWidth' => true,
+				'width' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true,
+				'textShadow' => true
+			)
 		),
 		'textdomain' => 'project-tracker',
 		'editorScript' => 'file:./index.js',

@@ -25,7 +25,7 @@
       "type": "string",
       "default": ""
     },
-    "backgroundColor": {
+    "cardBackgroundColor": {
       "type": "string",
       "default": "#DECDF5"
     }
@@ -36,7 +36,26 @@
   ],
   "supports": {
     "html": false,
-    "align": true
+    "align": true,
+    "shadow": true,
+    "color": {
+      "backgroundColor": true,
+      "gradients": true,
+      "heading": true
+    },
+    "dimensions": {
+      "aspectRatio": true,
+      "height": true,
+      "minHeight": true,
+      "minWidth": true,
+      "width": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true,
+      "textShadow": true
+    }
   },
   "textdomain": "project-tracker",
   "editorScript": "file:./index.js",

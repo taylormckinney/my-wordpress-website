@@ -20,62 +20,62 @@ import './editor.scss';
  * @param {(attributes: Object) => void} props.setAttributes Updates block attributes.
  * @return {Element} Block editor controls and preview.
  */
-export default function Edit({ attributes, setAttributes }) {
-	const [projects, setProjects] = useState([]);
-	const [projectsError, setProjectsError] = useState('');
-	const [terms, setTerms] = useState([]);
-	const [termsError, setTermsError] = useState('');
+export default function Edit( { attributes, setAttributes } ) {
+	const [ projects, setProjects ] = useState( [] );
+	const [ projectsError, setProjectsError ] = useState( '' );
+	const [ terms, setTerms ] = useState( [] );
+	const [ termsError, setTermsError ] = useState( '' );
 	const taxonomy = attributes.filterTaxonomy || '';
 	const isArchiveMode = attributes.displayMode === 'archive';
 
-	useEffect(() => {
+	useEffect( () => {
 		let isCurrentRequest = true;
 
-		wp.apiFetch({ path: '/wp/v2/project?per_page=100' })
-			.then((fetchedProjects) => {
-				if (isCurrentRequest) {
-					setProjects(fetchedProjects);
-					setProjectsError('');
+		wp.apiFetch( { path: '/wp/v2/project?per_page=100' } )
+			.then( ( fetchedProjects ) => {
+				if ( isCurrentRequest ) {
+					setProjects( fetchedProjects );
+					setProjectsError( '' );
 				}
-			})
-			.catch(() => {
-				if (isCurrentRequest) {
+			} )
+			.catch( () => {
+				if ( isCurrentRequest ) {
 					setProjectsError(
-						__('Could not load projects.', 'project-tracker')
+						__( 'Could not load projects.', 'project-tracker' )
 					);
 				}
-			});
+			} );
 
 		return () => {
 			isCurrentRequest = false;
 		};
-	}, []);
+	}, [] );
 
-	useEffect(() => {
-		setTerms([]);
-		setTermsError('');
+	useEffect( () => {
+		setTerms( [] );
+		setTermsError( '' );
 
 		const taxonomyEndpoints = {
 			project_category: '/wp/v2/project_category?per_page=100',
 			project_status: '/wp/v2/project_status?per_page=100',
 		};
-		const endpoint = taxonomyEndpoints[taxonomy];
+		const endpoint = taxonomyEndpoints[ taxonomy ];
 
-		if (!isArchiveMode || !endpoint) {
+		if ( ! isArchiveMode || ! endpoint ) {
 			return undefined;
 		}
 
 		let isCurrentRequest = true;
 
-		wp.apiFetch({ path: endpoint })
-			.then((fetchedTerms) => {
-				if (isCurrentRequest) {
-					setTerms(fetchedTerms);
-					setTermsError('');
+		wp.apiFetch( { path: endpoint } )
+			.then( ( fetchedTerms ) => {
+				if ( isCurrentRequest ) {
+					setTerms( fetchedTerms );
+					setTermsError( '' );
 				}
-			})
-			.catch(() => {
-				if (isCurrentRequest) {
+			} )
+			.catch( () => {
+				if ( isCurrentRequest ) {
 					setTermsError(
 						__(
 							'Could not load terms for this taxonomy.',
@@ -83,27 +83,27 @@ export default function Edit({ attributes, setAttributes }) {
 						)
 					);
 				}
-			});
+			} );
 
 		return () => {
 			isCurrentRequest = false;
 		};
-	}, [isArchiveMode, taxonomy]);
+	}, [ isArchiveMode, taxonomy ] );
 
 	return (
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={__(
+					title={ __(
 						'Project Display Settings',
 						'project-tracker'
-					)}
-					initialOpen={true}
+					) }
+					initialOpen={ true }
 				>
 					<SelectControl
-						label={__('Select Display Mode', 'project-tracker')}
-						value={attributes.displayMode || 'list'}
-						options={[
+						label={ __( 'Select Display Mode', 'project-tracker' ) }
+						value={ attributes.displayMode || 'list' }
+						options={ [
 							{
 								label: __(
 									'List all Projects',
@@ -125,20 +125,20 @@ export default function Edit({ attributes, setAttributes }) {
 								),
 								value: 'archive',
 							},
-						]}
-						onChange={(displayMode) => {
-							setAttributes({ displayMode });
-						}}
+						] }
+						onChange={ ( displayMode ) => {
+							setAttributes( { displayMode } );
+						} }
 					/>
 
-					{attributes.displayMode === 'single' && (
+					{ attributes.displayMode === 'single' && (
 						<SelectControl
-							label={__(
+							label={ __(
 								'Select Project to Display',
 								'project-tracker'
-							)}
-							value={attributes.projectId || ''}
-							options={[
+							) }
+							value={ attributes.projectId || '' }
+							options={ [
 								{
 									label: __(
 										'Choose a project',
@@ -146,29 +146,29 @@ export default function Edit({ attributes, setAttributes }) {
 									),
 									value: '',
 								},
-								...projects.map((project) => ({
+								...projects.map( ( project ) => ( {
 									label: decodeEntities(
 										project.title.rendered
 									),
-									value: String(project.id),
-								})),
-							]}
-							onChange={(projectId) =>
-								setAttributes({ projectId })
+									value: String( project.id ),
+								} ) ),
+							] }
+							onChange={ ( projectId ) =>
+								setAttributes( { projectId } )
 							}
-							help={projectsError || undefined}
+							help={ projectsError || undefined }
 						/>
-					)}
+					) }
 
-					{isArchiveMode && (
+					{ isArchiveMode && (
 						<>
 							<SelectControl
-								label={__(
+								label={ __(
 									'Select a taxonomy to filter projects by',
 									'project-tracker'
-								)}
-								value={taxonomy}
-								options={[
+								) }
+								value={ taxonomy }
+								options={ [
 									{
 										label: __(
 											'Choose a taxonomy',
@@ -190,23 +190,23 @@ export default function Edit({ attributes, setAttributes }) {
 										),
 										value: 'project_status',
 									},
-								]}
-								onChange={(filterTaxonomy) =>
-									setAttributes({
+								] }
+								onChange={ ( filterTaxonomy ) =>
+									setAttributes( {
 										filterTaxonomy,
 										filterTermId: '',
-									})
+									} )
 								}
 							/>
 
-							{taxonomy && (
+							{ taxonomy && (
 								<SelectControl
-									label={__(
+									label={ __(
 										'Select filter value',
 										'project-tracker'
-									)}
-									value={attributes.filterTermId || ''}
-									options={[
+									) }
+									value={ attributes.filterTermId || '' }
+									options={ [
 										{
 											label: __(
 												'Choose a value',
@@ -214,42 +214,43 @@ export default function Edit({ attributes, setAttributes }) {
 											),
 											value: '',
 										},
-										...terms.map((term) => ({
-											label: decodeEntities(term.name),
-											value: String(term.id),
-										})),
-									]}
-									onChange={(filterTermId) =>
-										setAttributes({ filterTermId })
+										...terms.map( ( term ) => ( {
+											label: decodeEntities( term.name ),
+											value: String( term.id ),
+										} ) ),
+									] }
+									onChange={ ( filterTermId ) =>
+										setAttributes( { filterTermId } )
 									}
-									help={termsError || undefined}
+									help={ termsError || undefined }
 								/>
-							)}
+							) }
 						</>
-					)}
+					) }
 				</PanelBody>
+			</InspectorControls>
 
+			<InspectorControls group="styles">
 				<PanelBody
-					title={__(
-						'Appearance Customization',
-						'project-tracker'
-					)}
+					title={ __( 'Project Card Appearance', 'project-tracker' ) }
 				>
+					<p className="components-base-control__label">
+						{ __( 'Card(s) Background color', 'project-tracker' ) }
+					</p>
 					<ColorPicker
-						color={attributes.backgroundColor}
-						onChangeComplete={(color) =>
-							setAttributes({ backgroundColor: color.hex })
+						color={ attributes.cardBackgroundColor }
+						onChangeComplete={ ( color ) =>
+							setAttributes( { cardBackgroundColor: color.hex } )
 						}
-						label={__('Background Color', 'project-tracker')}
 					/>
 				</PanelBody>
 			</InspectorControls>
 
-			<div {...useBlockProps()}>
+			<div { ...useBlockProps() }>
 				<Disabled>
 					<ServerSideRender
-						block={metadata.name}
-						attributes={attributes}
+						block={ metadata.name }
+						attributes={ attributes }
 					/>
 				</Disabled>
 			</div>

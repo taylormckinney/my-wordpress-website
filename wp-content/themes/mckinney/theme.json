@@ -1,13 +1,63 @@
 {
-	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+    "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
     "version": 3,
     "settings": {
+        "appearanceTools": true,
+        "typography": {
+            
+        },
         "color": {
+            "custom": true,
             "palette": [
-                {"slug": "priority-low", "color": "#00FF00", "name": "Low Priority"},
-                {"slug": "priority-medium", "color": "#FFFF00", "name": "Medium Priority"},
-                {"slug": "priority-high", "color": "#FF0000", "name": "High Priority"}
+                {
+                    "slug": "dark-teal",
+                    "color": "#042A2B",
+                    "name": "Dark Teal (Evergreen)"
+                },
+                {
+                    "slug": "light-teal",
+                    "color": "#70A9A1",
+                    "name": "Light Teal (Tropical Teal)"
+                },
+                {
+                    "slug": "bright-pink",
+                    "color": "#AB2346",
+                    "name": "Bright Pink (Cherry Rose)"
+                },
+                {
+                    "slug": "light-purple",
+                    "color": "#DECDF5",
+                    "name": "Light Purple (Thistle)"
+                },
+                {
+                    "slug": "dark-purple",
+                    "color": "#63264A",
+                    "name": "Dark Purple (Blackberry Cream)"
+                }
             ]
+        },
+        "blocks": {
+            "project-tracker/tasks-block": {
+                "color": {
+                    "palette": [
+                        {
+                            "slug": "priority-low",
+                            "color": "#00FF00",
+                            "name": "Low Priority"
+                        },
+                        {
+                            "slug": "priority-medium",
+                            "color": "#FFFF00",
+                            "name": "Medium Priority"
+                        },
+                        {
+                            "slug": "priority-high",
+                            "color": "#FF0000",
+                            "name": "High Priority"
+                        }
+                    ]
+                }
+            }
         }
     },
     "styles": {},
@@ -16,17 +66,23 @@
         {
             "name": "single-ticket",
             "title": "Single Ticket",
-            "postTypes": ["ticket"]
+            "postTypes": [
+                "ticket"
+            ]
         },
         {
             "name": "archive-ticket",
             "title": "Archive Tickets",
-            "postTypes": ["ticket"]
+            "postTypes": [
+                "ticket"
+            ]
         },
         {
             "name": "taxonomy",
             "title": "Ticket - Taxonomy",
-            "postTypes": ["ticket"]
+            "postTypes": [
+                "ticket"
+            ]
         }
     ]
 }

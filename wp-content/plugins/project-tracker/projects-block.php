@@ -28,3 +28,31 @@ function create_block_projects_block_block_init() {
 	wp_register_block_types_from_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
 }
 add_action( 'init', 'create_block_projects_block_block_init' );
+/**
+ * Enqueues projects-block-editor.js script, which modifies the page editor for Projects.
+ * @return void
+ */
+function enqueue_projects_block_assets() {
+	//only enqueue the script on the project post type edit screen
+	$screen = get_current_screen();
+    if (!$screen || 'project' !== $screen->post_type) {
+        return;
+    }
+    $script_path = plugin_dir_path(__FILE__) . 'projects-block-editor.js';
+    wp_enqueue_script(
+        'project-status-editor',
+        plugin_dir_url(__FILE__) . 'projects-block-editor.js',
+        array(
+            'wp-api-fetch',
+            'wp-components',
+            'wp-data',
+            'wp-edit-post',
+            'wp-editor',
+            'wp-element',
+            'wp-plugins',
+        ),
+        file_exists($script_path) ? filemtime($script_path) : false,
+        true
+    );
+}
+add_action('enqueue_block_editor_assets', 'enqueue_projects_block_assets');
