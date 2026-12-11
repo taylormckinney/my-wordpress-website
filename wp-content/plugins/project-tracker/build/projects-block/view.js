@@ -1,1 +1,1 @@
-console.log("Hello World! (from create-block-projects-block block)");
+(()=>{const e=document.querySelectorAll(".project-card");for(const t of e){const e=t.querySelector(".project-title a[href]");e&&t.addEventListener("click",t=>{e.contains(t.target)||(window.location.href=e.href)})}})();

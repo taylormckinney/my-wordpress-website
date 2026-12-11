@@ -10,7 +10,7 @@ import { __ } from '@wordpress/i18n';
 import { ServerSideRender } from '@wordpress/server-side-render';
 import { decodeEntities } from '@wordpress/html-entities';
 import metadata from './block.json';
-import './editor.scss';
+
 
 /**
  * Configures project display and filtering in the Site Editor.

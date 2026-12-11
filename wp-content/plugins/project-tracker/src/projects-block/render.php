@@ -72,32 +72,68 @@ $card_background_color = sanitize_hex_color($attributes['cardBackgroundColor'] ?
 			$status_terms = wp_get_post_terms(get_the_ID(), 'project_status');
 			$category_terms = wp_get_post_terms(get_the_ID(), 'project_category');
 
-			$completedCount = count(
+			//for task progress, count the number of completed tasks. if no tasks, default to 0
+			$completedCount = !empty($tasks_list) ? count(
 				array_filter(
 					$tasks_list,
 					static function ($task) {
 						return isset($task['completed']) && $task['completed'] === true;
 					}
 				)
-			)
+			) : 0;
 
-	?>
-			<div class="project-card"
-				<?php if ($card_background_color) : ?>
-					style="background-color: <?php echo esc_attr($card_background_color); ?>"
-				<?php endif; ?>
-			>
+			$post_content = get_the_content();
+			$blocks = parse_blocks($post_content);
+			$description = '';
+
+			//extract description from content blocks, if a block with class 'project-description' exists
+			foreach ($blocks as $block) {
+				$classes = $block['attrs']['className'] ?? '';
+				if (
+					'core/group' === $block['blockName']
+					&& false !== strpos($classes, 'project-description-group')
+				) {
+					foreach ($block['innerBlocks'] as $innerBlock) {
+						if ('core/paragraph' === $innerBlock['blockName']) {
+							$description = $innerBlock['innerHTML'];
+							break 2; //exit both loops once description is found
+						}
+					}
+				}
+			}
+
+
+			?>
+			<div class="project-card" <?php if ($card_background_color): ?>
+					style="background-color: <?php echo esc_attr($card_background_color); ?>" <?php endif; ?>>
 				<h2 class="project-title"><a href="<?php the_permalink(); ?>"><?php echo the_title(); ?></a></h2>
-				<span class="project-status"><?php echo !empty($status_terms) ? $status_terms[0]->name : 'Unknown status'; ?></span>
-				<?php foreach ($category_terms as $cat_term) : ?>
-					<span class="project-category"><?php echo esc_html($cat_term->name); ?></span>
-				<?php endforeach; ?>
-				<span class="project-tasks"><?php echo !empty($tasks_list) ? $completedCount . ' of ' . count($tasks_list) . ' tasks completed' : 'No tasks'; ?></span>
+				<div class="project-info">
+					<div class="project-categories">
+						<?php foreach ($category_terms as $cat_term): ?>
+							<span class="project-category"><?php echo esc_html($cat_term->name); ?></span>
+						<?php endforeach; ?>
+					</div>
+					<span class="project-status <?php echo !empty($status_terms) ? 'project-status__' . esc_attr($status_terms[0]->slug) : ''; ?>">
+						<?php echo !empty($status_terms) ? $status_terms[0]->name : 'Unknown status'; ?>
+					</span>
+					
+					<div class="progress-container">
+						<div class="progress-bar" role="progressbar"
+							style="width: <?php echo $tasks_list ? ($completedCount / count($tasks_list)) * 100 : 0; ?>%;">
+							<?php echo !empty($tasks_list) ? '<b>' . $completedCount . ' / ' . count($tasks_list) . '</b> tasks completed' : 'No tasks found.'; ?>
+						</div>
+					</div>
+
+				</div>
+				<?php if (!empty($description)): ?>
+					<div class="project-description">
+						<?php echo $description; ?>
+					</div>
+				<?php endif; ?>
 			</div>
-	<?php
-	}
+			<?php
 		}
-	 else {
+	} else {
 		echo '<p>' . esc_html__('No projects found.', 'project-tracker') . '</p>';
 	}
 	wp_reset_postdata();

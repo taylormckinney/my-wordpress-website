@@ -44,29 +44,47 @@ function register_project_post_type()
 		'menu_icon' => 'dashicons-hammer',
 		'template' => array(
 			array(
-				'core/heading',
+				'core/group',
 				array(
-					'level' => 2,
-					'content' => __('Description', 'project-tracker'),
-				)
+					'className' => 'project-description-group',
+					'layout' => array('type' => 'constrained'),
+				),
+				array(
+					array(
+						'core/heading',
+						array(
+							'level' => 2,
+							'content' => __('Description', 'project-tracker'),
+						),
+					),
+					array(
+						'core/paragraph',
+						array(
+							'placeholder' => __('Describe the project...', 'project-tracker'),
+						),
+					),
+				),
 			),
 			array(
-				'core/paragraph',
+				'core/group',
 				array(
-					'placeholder' => __('Describe the project...', 'project-tracker'),
-				)
-			),
-			array(
-				'core/heading',
+					'className' => 'project-notes-group',
+					'layout' => array('type' => 'constrained'),
+				),
 				array(
-					'level' => 2,
-					'content' => __('Notes', 'project-tracker'),
-				)
-			),
-			array(
-				'core/paragraph',
-				array(
-					'placeholder' => __('Add notes...', 'project-tracker'),
+					array(
+						'core/heading',
+						array(
+							'level' => 2,
+							'content' => __('Notes', 'project-tracker'),
+						),
+					),
+					array(
+						'core/paragraph',
+						array(
+							'placeholder' => __('Add notes...', 'project-tracker'),
+						),
+					),
 				)
 			),
 			array(

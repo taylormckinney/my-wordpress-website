@@ -2,3 +2,133 @@
 [09-Dec-2026 19:42:27 UTC]   Automatic plugin updates starting...
 [09-Dec-2026 19:42:27 UTC]   Automatic plugin updates complete.
 [09-Dec-2026 19:42:28 UTC] Automatic updates complete.
+[10-Dec-2026 18:47:09 UTC] Automatic updates starting...
+[10-Dec-2026 18:47:10 UTC]   Automatic plugin updates starting...
+[10-Dec-2026 18:47:10 UTC]   Automatic plugin updates complete.
+[10-Dec-2026 18:47:10 UTC] Automatic updates complete.
+[10-Dec-2026 19:20:04 UTC] PHP Fatal error:  Uncaught TypeError: array_filter(): Argument #1 ($array) must be of type array, string given in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php:77
+Stack trace:
+#0 C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php(77): array_filter('', Object(Closure))
+#1 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(571): require('C:\\Users\\taylo\\...')
+#2 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-block.php(596): {closure:register_block_type_from_metadata():569}(Array, '', Object(WP_Block))
+#3 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2438): WP_Block->render()
+#4 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-block-renderer-controller.php(191): render_block(Array)
+#5 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1293): WP_REST_Block_Renderer_Controller->get_item(Object(WP_REST_Request))
+#6 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/wp/v2/block-re...', Array, NULL)
+#7 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(441): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#8 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api.php(480): WP_REST_Server->serve_request('/wp/v2/block-re...')
+#9 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-hook.php(341): rest_api_loaded(Object(WP))
+#10 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#11 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\plugin.php(570): WP_Hook->do_action(Array)
+#12 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#13 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp.php(821): WP->parse_request('')
+#14 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\functions.php(1343): WP->main('')
+#15 C:\Users\taylo\Studio\my-wordpress-website\wp-blog-header.php(16): wp()
+#16 C:\Users\taylo\Studio\my-wordpress-website\index.php(17): require('C:\\Users\\taylo\\...')
+#17 C:\Users\taylo\AppData\Local\studio_app\app-1.23.0\resources\cli\php\router.php(140): require('C:\\Users\\taylo\\...')
+#18 {main}
+  thrown in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php on line 77
+[10-Dec-2026 19:20:05 UTC] PHP Fatal error:  Uncaught TypeError: array_filter(): Argument #1 ($array) must be of type array, string given in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php:77
+Stack trace:
+#0 C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php(77): array_filter('', Object(Closure))
+#1 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(571): require('C:\\Users\\taylo\\...')
+#2 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-block.php(596): {closure:register_block_type_from_metadata():569}(Array, '', Object(WP_Block))
+#3 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2438): WP_Block->render()
+#4 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2521): render_block(Array)
+#5 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-hook.php(341): do_blocks('<!-- wp:heading...')
+#6 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\plugin.php(205): WP_Hook->apply_filters('<!-- wp:heading...', Array)
+#7 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-posts-controller.php(2007): apply_filters('the_content', '<!-- wp:heading...')
+#8 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-posts-controller.php(1052): WP_REST_Posts_Controller->prepare_item_for_response(Object(WP_Post), Object(WP_REST_Request))
+#9 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1293): WP_REST_Posts_Controller->update_item(Object(WP_REST_Request))
+#10 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/wp/v2/project/...', Array, NULL)
+#11 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(441): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#12 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api.php(480): WP_REST_Server->serve_request('/wp/v2/project/...')
+#13 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-hook.php(341): rest_api_loaded(Object(WP))
+#14 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-hook.php(365): WP_Hook->apply_filters('', Array)
+#15 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\plugin.php(570): WP_Hook->do_action(Array)
+#16 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#17 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp.php(821): WP->parse_request('')
+#18 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\functions.php(1343): WP->main('')
+#19 C:\Users\taylo\Studio\my-wordpress-website\wp-blog-header.php(16): wp()
+#20 C:\Users\taylo\Studio\my-wordpress-website\index.php(17): require('C:\\Users\\taylo\\...')
+#21 C:\Users\taylo\AppData\Local\studio_app\app-1.23.0\resources\cli\php\router.php(140): require('C:\\Users\\taylo\\...')
+#22 {main}
+  thrown in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php on line 77
+[10-Dec-2026 19:20:10 UTC] PHP Fatal error:  Uncaught TypeError: array_filter(): Argument #1 ($array) must be of type array, string given in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php:77
+Stack trace:
+#0 C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php(77): array_filter('', Object(Closure))
+#1 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(571): require('C:\\Users\\taylo\\...')
+#2 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-block.php(596): {closure:register_block_type_from_metadata():569}(Array, '', Object(WP_Block))
+#3 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2438): WP_Block->render()
+#4 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2521): render_block(Array)
+#5 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-hook.php(341): do_blocks('<!-- wp:heading...')
+#6 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\plugin.php(205): WP_Hook->apply_filters('<!-- wp:heading...', Array)
+#7 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-posts-controller.php(2007): apply_filters('the_content', '<!-- wp:heading...')
+#8 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-posts-controller.php(669): WP_REST_Posts_Controller->prepare_item_for_response(Object(WP_Post), Object(WP_REST_Request))
+#9 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1293): WP_REST_Posts_Controller->get_item(Object(WP_REST_Request))
+#10 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/wp/v2/project/...', Array, NULL)
+#11 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api.php(607): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#12 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api.php(2994): rest_do_request(Object(WP_REST_Request))
+#13 [internal function]: rest_preload_api_request(Array, '/wp/v2/project/...')
+#14 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\block-editor.php(738): array_reduce(Array, 'rest_preload_ap...', Array)
+#15 C:\Users\taylo\Studio\my-wordpress-website\wp-admin\edit-form-blocks.php(120): block_editor_rest_api_preload(Array, Object(WP_Block_Editor_Context))
+#16 C:\Users\taylo\Studio\my-wordpress-website\wp-admin\post.php(187): require('C:\\Users\\taylo\\...')
+#17 C:\Users\taylo\AppData\Local\studio_app\app-1.23.0\resources\cli\php\router.php(122): require('C:\\Users\\taylo\\...')
+#18 {main}
+  thrown in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php on line 77
+[10-Dec-2026 19:20:26 UTC] PHP Fatal error:  Uncaught TypeError: array_filter(): Argument #1 ($array) must be of type array, string given in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php:77
+Stack trace:
+#0 C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php(77): array_filter('', Object(Closure))
+#1 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(571): require('C:\\Users\\taylo\\...')
+#2 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-block.php(596): {closure:register_block_type_from_metadata():569}(Array, '', Object(WP_Block))
+#3 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2438): WP_Block->render()
+#4 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2521): render_block(Array)
+#5 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-hook.php(341): do_blocks('<!-- wp:heading...')
+#6 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\plugin.php(205): WP_Hook->apply_filters('<!-- wp:heading...', Array)
+#7 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-posts-controller.php(2007): apply_filters('the_content', '<!-- wp:heading...')
+#8 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-posts-controller.php(669): WP_REST_Posts_Controller->prepare_item_for_response(Object(WP_Post), Object(WP_REST_Request))
+#9 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1293): WP_REST_Posts_Controller->get_item(Object(WP_REST_Request))
+#10 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/wp/v2/project/...', Array, NULL)
+#11 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api.php(607): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#12 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api.php(2994): rest_do_request(Object(WP_REST_Request))
+#13 [internal function]: rest_preload_api_request(Array, '/wp/v2/project/...')
+#14 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\block-editor.php(738): array_reduce(Array, 'rest_preload_ap...', Array)
+#15 C:\Users\taylo\Studio\my-wordpress-website\wp-admin\edit-form-blocks.php(120): block_editor_rest_api_preload(Array, Object(WP_Block_Editor_Context))
+#16 C:\Users\taylo\Studio\my-wordpress-website\wp-admin\post.php(187): require('C:\\Users\\taylo\\...')
+#17 C:\Users\taylo\AppData\Local\studio_app\app-1.23.0\resources\cli\php\router.php(122): require('C:\\Users\\taylo\\...')
+#18 {main}
+  thrown in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php on line 77
+[10-Dec-2026 19:20:41 UTC] PHP Fatal error:  Uncaught TypeError: array_filter(): Argument #1 ($array) must be of type array, string given in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php:77
+Stack trace:
+#0 C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php(77): array_filter('', Object(Closure))
+#1 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(571): require('C:\\Users\\taylo\\...')
+#2 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-block.php(596): {closure:register_block_type_from_metadata():569}(Array, '', Object(WP_Block))
+#3 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2438): WP_Block->render()
+#4 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\blocks.php(2521): render_block(Array)
+#5 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\class-wp-hook.php(341): do_blocks('<!-- wp:heading...')
+#6 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\plugin.php(205): WP_Hook->apply_filters('<!-- wp:heading...', Array)
+#7 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-posts-controller.php(2007): apply_filters('the_content', '<!-- wp:heading...')
+#8 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\endpoints\class-wp-rest-posts-controller.php(669): WP_REST_Posts_Controller->prepare_item_for_response(Object(WP_Post), Object(WP_REST_Request))
+#9 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1293): WP_REST_Posts_Controller->get_item(Object(WP_REST_Request))
+#10 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/wp/v2/project/...', Array, NULL)
+#11 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api.php(607): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#12 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\rest-api.php(2994): rest_do_request(Object(WP_REST_Request))
+#13 [internal function]: rest_preload_api_request(Array, '/wp/v2/project/...')
+#14 C:\Users\taylo\Studio\my-wordpress-website\wp-includes\block-editor.php(738): array_reduce(Array, 'rest_preload_ap...', Array)
+#15 C:\Users\taylo\Studio\my-wordpress-website\wp-admin\edit-form-blocks.php(120): block_editor_rest_api_preload(Array, Object(WP_Block_Editor_Context))
+#16 C:\Users\taylo\Studio\my-wordpress-website\wp-admin\post.php(187): require('C:\\Users\\taylo\\...')
+#17 C:\Users\taylo\AppData\Local\studio_app\app-1.23.0\resources\cli\php\router.php(122): require('C:\\Users\\taylo\\...')
+#18 {main}
+  thrown in C:\Users\taylo\Studio\my-wordpress-website\wp-content\plugins\project-tracker\build\projects-block\render.php on line 77
+[10-Dec-2026 19:42:42 UTC] Automatic updates starting...
+[10-Dec-2026 19:42:42 UTC]   Automatic plugin updates starting...
+[10-Dec-2026 19:42:43 UTC]   Automatic plugin updates complete.
+[10-Dec-2026 19:42:43 UTC] Automatic updates complete.
+[11-Dec-2026 17:35:34 UTC] Automatic updates starting...
+[11-Dec-2026 17:35:35 UTC]   Automatic plugin updates starting...
+[11-Dec-2026 17:35:35 UTC]   Automatic plugin updates complete.
+[11-Dec-2026 17:35:35 UTC] Automatic updates complete.
+[11-Dec-2026 20:05:37 UTC] Automatic updates starting...
+[11-Dec-2026 20:05:37 UTC]   Automatic plugin updates starting...
+[11-Dec-2026 20:05:37 UTC]   Automatic plugin updates complete.
+[11-Dec-2026 20:05:38 UTC] Automatic updates complete.
