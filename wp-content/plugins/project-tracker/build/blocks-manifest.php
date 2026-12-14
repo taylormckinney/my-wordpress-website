@@ -84,7 +84,13 @@ return array(
 			'postId'
 		),
 		'supports' => array(
-			'html' => false
+			'html' => false,
+			'color' => array(
+				'backgroundColor' => true,
+				'gradients' => true,
+				'heading' => true
+			),
+			'align' => true
 		),
 		'textdomain' => 'project-tracker',
 		'editorScript' => 'file:./index.js',

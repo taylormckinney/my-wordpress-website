@@ -15,3 +15,11 @@
     color: #042A2B;
     text-shadow: 1px 1px 2px #70A9A1;
 }
+
+/* term link styles for single project display (Status & Category) */
+.single-project .project-term a {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid #000;
+    border-radius: 15px;
+}

@@ -4,7 +4,43 @@
     "settings": {
         "appearanceTools": true,
         "typography": {
-            
+            "fontFamilies": [
+                {
+                    "name": "Aroma Vintage",
+                    "slug": "aroma-vintage",
+                    "fontFamily": "\"Aroma Vintage\", serif",
+                    "fontFace": [
+                       { 
+                        "fontFamily": "Aroma Vintage",
+                        "fontWeight": "400",
+                        "fontStyle": "normal",
+                        "src": ["file:./assets/fonts/AromaVintage-Regular.ttf"]}
+                    ]
+                },
+                {
+                    "name": "Open Dyslexic",
+                    "slug": "open-dyslexic",
+                    "fontFamily": "\"Open Dyslexic\", sans-serif",
+                    "fontFace": [
+                        {
+                            "fontFamily": "Open Dyslexic",
+                            "fontWeight": "400",
+                            "fontStyle": "normal",
+                            "src": [
+                                "file:./assets/fonts/OpenDyslexic-Regular.otf"
+                            ]
+                        },
+                        {
+                            "fontFamily": "Open Dyslexic",
+                            "fontWeight": "700",
+                            "fontStyle": "normal",
+                            "src": [
+                                "file:./assets/fonts/OpenDyslexic-Bold.otf"
+                            ]
+                        }
+                    ]
+                }
+            ]
         },
         "color": {
             "custom": true,
@@ -33,6 +69,11 @@
                     "slug": "dark-purple",
                     "color": "#63264A",
                     "name": "Dark Purple (Blackberry Cream)"
+                },
+                {
+                    "slug": "selected-button-background",
+                    "name": "Selected button background",
+                    "color": "#AAAAAA"
                 }
             ]
         },
