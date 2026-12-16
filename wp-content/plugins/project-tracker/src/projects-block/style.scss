@@ -150,7 +150,7 @@
 
 	button[aria-pressed="true"] {
 		font-weight: 700;
-		background-color: var(--wp--preset--color--selected--button--background);
+		background-color: var(--wp--preset--color--selected-button-background);
 	}
 
 	button:focus:not(:focus-visible) {
