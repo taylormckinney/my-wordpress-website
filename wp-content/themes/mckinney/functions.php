@@ -23,3 +23,31 @@ add_filter( 'get_the_archive_title', function ( $title ) {
     return $title;
 } );
 
+
+//add human-readable title & description to custom template parts
+//TODO: finish for all custom parts once finished building
+add_filter( 'get_block_templates', function ( $templates, $query, $template_type ) {
+    if ( 'wp_template' !== $template_type ) {
+        return $templates;
+    }
+
+    $labels = array(
+        'taxonomy-artist' => array(
+            'title'       => __( 'Artist Archives', 'mckinney' ),
+            'description' => __( 'Displays projects grouped by artist.', 'mckinney' ),
+        ),
+        'taxonomy-concert_month' => array(
+            'title'       => __( 'Concert Month Archives', 'mckinney' ),
+            'description' => __( 'Displays concerts grouped by month.', 'mckinney' ),
+        ),
+    );
+
+    foreach ( $templates as $template ) {
+        if ( isset( $labels[ $template->slug ] ) ) {
+            $template->title       = $labels[ $template->slug ]['title'];
+            $template->description = $labels[ $template->slug ]['description'];
+        }
+    }
+
+    return $templates;
+}, 10, 3 );

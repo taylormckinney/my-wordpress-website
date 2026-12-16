@@ -1,0 +1,37 @@
+{
+    "$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+    "version": 3,
+    "title": "default",
+    "styles": {},
+    "settings": {
+        "color": {
+            "palette": [
+                {
+                    "slug": "main-dark",
+                    "color": "#042A2B",
+                    "name": "Dark Teal (Evergreen)"
+                },
+                {
+                    "slug": "main-light",
+                    "color": "#70A9A1",
+                    "name": "Light Teal (Tropical Teal)"
+                },
+                {
+                    "slug": "contrast",
+                    "color": "#AB2346",
+                    "name": "Bright Pink (Cherry Rose)"
+                },
+                {
+                    "slug": "accent-light",
+                    "color": "#DECDF5",
+                    "name": "Light Purple (Thistle)"
+                },
+                {
+                    "slug": "accent-dark",
+                    "color": "#63264A",
+                    "name": "Dark Purple (Blackberry Cream)"
+                }
+            ]
+        }
+    }
+}
